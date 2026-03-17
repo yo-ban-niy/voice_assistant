@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neo Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="calculator-card" aria-label="Калькулятор">
+    <h1>Neo Calculator</h1>
+    <p class="subtitle">Футуристичный минимализм без перегруза</p>
+
+    <form id="calc-form" class="calc-form">
+      <label>
+        Первое число
+        <input id="num-a" type="number" step="any" required />
+      </label>
+
+      <label>
+        Операция
+        <select id="operation" required>
+          <option value="+">+</option>
+          <option value="-">−</option>
+          <option value="*">×</option>
+          <option value="/">÷</option>
+        </select>
+      </label>
+
+      <label>
+        Второе число
+        <input id="num-b" type="number" step="any" required />
+      </label>
+
+      <div class="actions">
+        <button type="submit">Вычислить</button>
+        <button type="button" id="clear-btn" class="ghost">Очистить</button>
+      </div>
+    </form>
+
+    <section class="result-panel" aria-live="polite">
+      <span class="result-label">Результат</span>
+      <strong id="result">—</strong>
+      <p id="error" class="error"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

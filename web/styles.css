@@ -1,0 +1,104 @@
+:root {
+  color-scheme: dark;
+  --bg: #060b16;
+  --panel: rgba(12, 22, 42, 0.78);
+  --line: rgba(0, 255, 255, 0.28);
+  --text: #e9f2ff;
+  --muted: #9fb3d9;
+  --accent: #2ff3ff;
+  --accent-soft: rgba(47, 243, 255, 0.2);
+  --danger: #ff6b8a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(47, 243, 255, 0.12), transparent 40%),
+    radial-gradient(circle at 80% 0%, rgba(91, 65, 255, 0.18), transparent 45%),
+    var(--bg);
+}
+
+.calculator-card {
+  width: min(460px, 100%);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 26px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+h1 { margin: 0; font-size: 1.5rem; }
+.subtitle { margin-top: 6px; color: var(--muted); font-size: 0.95rem; }
+
+.calc-form { display: grid; gap: 14px; margin-top: 18px; }
+
+label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+input, select, button {
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(8, 18, 35, 0.9);
+  color: var(--text);
+  padding: 11px 12px;
+  font-size: 1rem;
+}
+
+input:focus, select:focus, button:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+button {
+  cursor: pointer;
+  background: linear-gradient(180deg, rgba(47, 243, 255, 0.28), rgba(47, 243, 255, 0.12));
+}
+
+button.ghost {
+  background: rgba(13, 25, 45, 0.7);
+}
+
+.result-panel {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+.result-label {
+  color: var(--muted);
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+#result {
+  display: block;
+  margin-top: 6px;
+  font-size: 1.9rem;
+}
+
+.error {
+  min-height: 1.3em;
+  margin: 8px 0 0;
+  color: var(--danger);
+}
